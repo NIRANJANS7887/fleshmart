@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FreshMart | Premium Grocery Delivery</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #10b981; /* Vibrant Emerald */
+      --primary-dark: #059669;
+      --secondary: #064e3b; /* Deep Forest Green */
+      --accent: #f59e0b; /* Warm Amber */
+      --background: #f8fafc;
+      --text-main: #0f172a;
+      --text-light: #64748b;
+      --white: #ffffff;
+      --radius: 16px;
+      --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+      --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+      --shadow-hover: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Outfit', sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--background);
+      color: var(--text-main);
+      overflow-x: hidden;
+    }
+
+    /* Glassmorphism Header */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      z-index: 1000;
+      padding: 16px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: var(--shadow-sm);
+      border-bottom: 1px solid rgba(255,255,255,0.3);
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--secondary);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo span {
+      color: var(--primary);
+    }
+
+    nav {
+      display: flex;
+      gap: 32px;
+    }
+
+    nav a {
+      color: var(--text-main);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 16px;
+      position: relative;
+      padding: 8px 0;
+      transition: var(--transition);
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--primary);
+      transition: var(--transition);
+    }
+
+    nav a:hover {
+      color: var(--primary);
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+    }
+
+    /* Buttons */
+    .btn {
+      background: var(--primary);
+      color: var(--white);
+      padding: 12px 28px;
+      border: none;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 16px;
+      cursor: pointer;
+      transition: var(--transition);
+      box-shadow: 0 4px 14px 0 rgba(16, 185, 129, 0.39);
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(16, 185, 129, 0.23);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--secondary);
+      border: 2px solid var(--secondary);
+      box-shadow: none;
+    }
+
+    .btn-outline:hover {
+      background: var(--secondary);
+      color: var(--white);
+      transform: translateY(-2px);
+    }
+
+    /* Hero Section */
+    .hero {
+      margin-top: 80px;
+      min-height: 85vh;
+      display: flex;
+      align-items: center;
+      padding: 0 5%;
+      position: relative;
+      background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -10%;
+      right: -5%;
+      width: 500px;
+      height: 500px;
+      background: var(--primary);
+      filter: blur(150px);
+      opacity: 0.2;
+      border-radius: 50%;
+      z-index: 0;
+    }
+
+    .hero-content {
+      flex: 1;
+      max-width: 600px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 8px 16px;
+      background: rgba(16, 185, 129, 0.1);
+      color: var(--primary-dark);
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 14px;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-size: 64px;
+      line-height: 1.1;
+      color: var(--secondary);
+      margin-bottom: 24px;
+      font-weight: 700;
+    }
+
+    .hero h1 span {
+      color: var(--primary);
+    }
+
+    .hero p {
+      font-size: 18px;
+      color: var(--text-light);
+      margin-bottom: 40px;
+      line-height: 1.6;
+    }
+
+    .hero-image {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-image img {
+      width: 100%;
+      max-width: 600px;
+      border-radius: 30px;
+      box-shadow: var(--shadow-hover);
+      transform: perspective(1000px) rotateY(-5deg);
+      transition: var(--transition);
+    }
+
+    .hero-image img:hover {
+      transform: perspective(1000px) rotateY(0deg) scale(1.02);
+    }
+
+    /* Section Headings */
+    .section-header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .section-header h2 {
+      font-size: 40px;
+      color: var(--secondary);
+      margin-bottom: 12px;
+    }
+
+    .section-header p {
+      color: var(--text-light);
+      font-size: 18px;
+    }
+
+    /* Categories Section */
+    .categories {
+      padding: 80px 5%;
+      background: var(--white);
+    }
+
+    .category-scroll {
+      display: flex;
+      gap: 24px;
+      overflow-x: auto;
+      padding-bottom: 24px;
+      scrollbar-width: none; /* Firefox */
+    }
+
+    .category-scroll::-webkit-scrollbar {
+      display: none; /* Chrome/Safari */
+    }
+
+    .category-card {
+      min-width: 200px;
+      padding: 24px;
+      background: var(--background);
+      border-radius: var(--radius);
+      text-align: center;
+      cursor: pointer;
+      transition: var(--transition);
+      border: 1px solid rgba(0,0,0,0.05);
+    }
+
+    .category-card:hover {
+      background: var(--primary);
+      color: var(--white);
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .category-card img {
+      width: 80px;
+      height: 80px;
+      object-fit: cover;
+      border-radius: 50%;
+      margin-bottom: 16px;
+      background: var(--white);
+      padding: 8px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .category-card h3 {
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    /* Products Section */
+    .products {
+      padding: 80px 5%;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 32px;
+    }
+
+    .card {
+      background: var(--white);
+      padding: 24px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+      border: 1px solid rgba(0,0,0,0.05);
+      position: relative;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: var(--shadow-hover);
+      border-color: rgba(16, 185, 129, 0.2);
+    }
+
+    .badge {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      background: var(--accent);
+      color: var(--white);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+      z-index: 2;
+    }
+
+    .card .img-container {
+      width: 100%;
+      height: 200px;
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    .card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .card:hover img {
+      transform: scale(1.08);
+    }
+
+    .card-content {
+      text-align: left;
+    }
+
+    .card-category {
+      color: var(--text-light);
+      font-size: 14px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .card h3 {
+      font-size: 20px;
+      color: var(--secondary);
+      margin-bottom: 12px;
+    }
+
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 16px;
+    }
+
+    .price-row .price {
+      color: var(--primary-dark);
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .price-row .unit {
+      color: var(--text-light);
+      font-size: 14px;
+      font-weight: 400;
+    }
+
+    .add-to-cart {
+      background: var(--background);
+      color: var(--secondary);
+      border: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: var(--transition);
+      font-size: 20px;
+    }
+
+    .card:hover .add-to-cart {
+      background: var(--primary);
+      color: var(--white);
+    }
+
+    /* Features Section */
+    .features {
+      padding: 80px 5%;
+      background: var(--secondary);
+      color: var(--white);
+    }
+
+    .features .section-header h2 {
+      color: var(--white);
+    }
+
+    .features .section-header p {
+      color: rgba(255,255,255,0.8);
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 40px;
+    }
+
+    .feature-item {
+      text-align: center;
+    }
+
+    .feature-icon {
+      width: 80px;
+      height: 80px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 24px;
+      font-size: 32px;
+      color: var(--primary);
+      transition: var(--transition);
+    }
+
+    .feature-item:hover .feature-icon {
+      background: var(--primary);
+      color: var(--white);
+      transform: scale(1.1) rotate(5deg);
+    }
+
+    .feature-item h3 {
+      font-size: 20px;
+      margin-bottom: 16px;
+    }
+
+    .feature-item p {
+      color: rgba(255,255,255,0.7);
+      line-height: 1.6;
+    }
+
+    /* Footer */
+    footer {
+      background: #022c22;
+      color: var(--white);
+      padding: 60px 5% 20px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+
+    .footer-col h4 {
+      font-size: 18px;
+      margin-bottom: 24px;
+      color: var(--primary);
+    }
+
+    .footer-col p {
+      color: rgba(255,255,255,0.7);
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+
+    .footer-links {
+      list-style: none;
+    }
+
+    .footer-links li {
+      margin-bottom: 12px;
+    }
+
+    .footer-links a {
+      color: rgba(255,255,255,0.7);
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    .footer-links a:hover {
+      color: var(--primary);
+      padding-left: 8px;
+    }
+
+    .newsletter-form {
+      display: flex;
+      gap: 8px;
+    }
+
+    .newsletter-form input {
+      padding: 12px 16px;
+      border-radius: 8px;
+      border: none;
+      flex: 1;
+      font-family: 'Outfit', sans-serif;
+    }
+
+    .newsletter-form button {
+      border-radius: 8px;
+      padding: 12px 20px;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      color: rgba(255,255,255,0.5);
+      font-size: 14px;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero {
+        flex-direction: column;
+        text-align: center;
+        padding-top: 40px;
+        padding-bottom: 40px;
+      }
+      .hero h1 {
+        font-size: 48px;
+      }
+      .hero-image {
+        margin-top: 40px;
+      }
+      nav {
+        display: none; /* Add hamburger menu logic for mobile in a real app */
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="#" class="logo">Fresh<span>Mart</span></a>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#categories">Categories</a>
+      <a href="#products">Products</a>
+      <a href="#features">Why Us</a>
+    </nav>
+    <div class="header-actions">
+      <a href="#" class="btn btn-outline">Log In</a>
+      <a href="#" class="btn">Cart (0)</a>
+    </div>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <span class="hero-badge">100% Organic & Fresh</span>
+      <h1>Healthy eating made <span>effortless</span>.</h1>
+      <p>Get farm-fresh vegetables, hand-picked fruits, and daily essentials delivered directly to your doorstep in under 30 minutes.</p>
+      <a href="#products" class="btn">Start Shopping</a>
+      <a href="#categories" class="btn btn-outline" style="margin-left: 12px;">Explore Categories</a>
+    </div>
+    <div class="hero-image">
+      <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=800&q=80" alt="Fresh Groceries">
+    </div>
+  </section>
+
+  <section class="categories" id="categories">
+    <div class="section-header">
+      <h2>Shop by Category</h2>
+      <p>Browse through our wide selection of fresh products</p>
+    </div>
+    <div class="category-scroll">
+      <div class="category-card">
+        <img src="https://images.unsplash.com/photo-1610832958506-aa56368176cf?auto=format&fit=crop&w=150&q=80" alt="Fruits">
+        <h3>Fresh Fruits</h3>
+      </div>
+      <div class="category-card">
+        <img src="https://images.unsplash.com/photo-1566385101042-1a0aa0c1268c?auto=format&fit=crop&w=150&q=80" alt="Vegetables">
+        <h3>Vegetables</h3>
+      </div>
+      <div class="category-card">
+        <img src="https://images.unsplash.com/photo-1628088062854-d1870b4553da?auto=format&fit=crop&w=150&q=80" alt="Dairy">
+        <h3>Dairy & Eggs</h3>
+      </div>
+      <div class="category-card">
+        <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=150&q=80" alt="Bakery">
+        <h3>Bakery</h3>
+      </div>
+      <div class="category-card">
+        <img src="https://images.unsplash.com/photo-1607623814075-e51df1bd662f?auto=format&fit=crop&w=150&q=80" alt="Meat">
+        <h3>Meat & Seafood</h3>
+      </div>
+    </div>
+  </section>
+
+  <section class="products" id="products">
+    <div class="section-header">
+      <h2>Trending Products</h2>
+      <p>Our customers' favorites this week</p>
+    </div>
+    <div class="product-grid">
+      <!-- Product 1 -->
+      <div class="card">
+        <div class="badge">Bestseller</div>
+        <div class="img-container">
+          <img src="https://images.unsplash.com/photo-1567306226416-28f0efdc88ce?auto=format&fit=crop&w=400&q=80" alt="Apples">
+        </div>
+        <div class="card-content">
+          <div class="card-category">Fruits</div>
+          <h3>Crisp Red Apples</h3>
+          <div class="price-row">
+            <span class="price">₹120 <span class="unit">/ kg</span></span>
+            <button class="add-to-cart">+</button>
+          </div>
+        </div>
+      </div>
+      <!-- Product 2 -->
+      <div class="card">
+        <div class="img-container">
+          <img src="https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?auto=format&fit=crop&w=400&q=80" alt="Carrots">
+        </div>
+        <div class="card-content">
+          <div class="card-category">Vegetables</div>
+          <h3>Organic Carrots</h3>
+          <div class="price-row">
+            <span class="price">₹60 <span class="unit">/ kg</span></span>
+            <button class="add-to-cart">+</button>
+          </div>
+        </div>
+      </div>
+      <!-- Product 3 -->
+      <div class="card">
+        <div class="badge" style="background: var(--primary);">New</div>
+        <div class="img-container">
+          <img src="https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=400&q=80" alt="Milk">
+        </div>
+        <div class="card-content">
+          <div class="card-category">Dairy</div>
+          <h3>Farm Fresh Milk</h3>
+          <div class="price-row">
+            <span class="price">₹50 <span class="unit">/ litre</span></span>
+            <button class="add-to-cart">+</button>
+          </div>
+        </div>
+      </div>
+      <!-- Product 4 -->
+      <div class="card">
+        <div class="img-container">
+          <img src="https://images.unsplash.com/photo-1587049352847-81a56d773c1c?auto=format&fit=crop&w=400&q=80" alt="Bread">
+        </div>
+        <div class="card-content">
+          <div class="card-category">Bakery</div>
+          <h3>Whole Wheat Bread</h3>
+          <div class="price-row">
+            <span class="price">₹40 <span class="unit">/ pack</span></span>
+            <button class="add-to-cart">+</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="features" id="features">
+    <div class="section-header">
+      <h2>Why Choose FreshMart?</h2>
+      <p>We pride ourselves on providing the best service to our customers</p>
+    </div>
+    <div class="feature-grid">
+      <div class="feature-item">
+        <div class="feature-icon">🚚</div>
+        <h3>Free Delivery</h3>
+        <p>Enjoy free doorstep delivery on all orders above ₹500 within 30 minutes.</p>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">🌱</div>
+        <h3>100% Organic</h3>
+        <p>All our products are certified organic, ensuring the healthiest food for your family.</p>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">🛡️</div>
+        <h3>Easy Returns</h3>
+        <p>Not satisfied? Return any item with no questions asked at the time of delivery.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a href="#" class="logo" style="color: var(--white); margin-bottom: 24px; display: inline-block;">Fresh<span>Mart</span></a>
+        <p>Your one-stop destination for fresh groceries, bringing the farm to your table with love and care.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#categories">Categories</a></li>
+          <li><a href="#products">Products</a></li>
+          <li><a href="#features">About Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Customer Support</h4>
+        <ul class="footer-links">
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Shipping Policy</a></li>
+          <li><a href="#">Returns & Refunds</a></li>
+          <li><a href="#">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Newsletter</h4>
+        <p>Subscribe to get updates on our latest offers and fresh arrivals.</p>
+        <form class="newsletter-form">
+          <input type="email" placeholder="Enter your email" required>
+          <button type="button" class="btn">Subscribe</button>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 FreshMart Premium Grocery. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>
